@@ -338,6 +338,20 @@ class CountriesTest extends PHPUnitTestCase
         $this->assertEquals(15, $neds);
     }
 
+    public function testIndonesianStates()
+    {
+        $states = Countries::where('cca3', 'IDN')->first()->hydrate('states')->states;
+
+        // 38 provinces: Kalimantan Utara (2012) and the four Papua provinces created in 2022
+        $this->assertEquals(38, $states->count());
+        $this->assertEquals('ID-KU', $states->KU->iso_3166_2);
+        $this->assertEquals('Papua Barat Daya', $states->PD->name);
+        $this->assertEquals('Papua Pegunungan', $states->PE->name);
+        $this->assertEquals('Papua Selatan', $states->PS->name);
+        $this->assertEquals('Papua Tengah', $states->PT->name);
+        $this->assertEquals('Papua', $states->PA->name);
+    }
+
     public function testHydrateOneElementOnly()
     {
         $this->assertEquals(110, Countries::where('cca2', 'IT')->first()->hydrate('states')->states->count());
